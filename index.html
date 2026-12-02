@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="STAT5106 LendingClub results, from cohort and adjusted associations to out-of-time validation.">
+  <title>LendingClub Loan Default | STAT5106</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/results.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to results</a>
+  <header class="site-header" id="overview">
+    <div class="wrap header-inner">
+      <a class="brand" href="#overview">STAT5106 <span>LendingClub study</span></a>
+      <nav aria-label="On this page">
+        <a href="#data">Data</a><a href="#associations">Associations</a><a href="#prediction">Prediction</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="intro">
+      <div class="wrap">
+        <h1>LendingClub loan default</h1>
+        <p>Which characteristics are associated with default, and how well can origination data identify loans that default later?</p>
+        <dl id="cohort" class="summary" aria-label="Study cohort"></dl>
+      </div>
+    </section>
+    <div class="wrap">
+      <section id="data" aria-labelledby="data-title">
+        <h2 id="data-title">Observed default rates</h2>
+        <p class="lead">Rates vary by lender grade and issue year among loans with resolved outcomes.</p>
+        <div class="controls" aria-label="Group observed rates by">
+          <button type="button" class="toggle" data-group="grade" aria-pressed="true">Loan grade</button>
+          <button type="button" class="toggle" data-group="vintage" aria-pressed="false">Issue year</button>
+        </div>
+        <div id="default-chart" class="bars" aria-live="polite"></div>
+        <p id="default-note" class="note"></p>
+        <p class="note" id="cleaning-note"></p>
+      </section>
+      <section id="associations" aria-labelledby="assoc-title">
+        <h2 id="assoc-title">Adjusted associations</h2>
+        <p class="lead">Selected odds ratios and 95% HC3 confidence intervals from the primary logistic model.</p>
+        <div id="effects-chart"></div>
+        <p class="note">An odds ratio of 1 represents equal odds at the two values being compared. These estimates adjust for measured characteristics and describe associations in the resolved cohort.</p>
+      </section>
+      <section id="prediction" aria-labelledby="pred-title">
+        <h2 id="pred-title">Prediction on later loans</h2>
+        <p class="lead">The original 2018 study measured ranking and calibration. The later 60/20/20 experiment examined how different cutoffs affect the number of defaults caught.</p>
+        <div class="grid">
+          <article>
+            <h3>Original 2018 evaluation</h3>
+            <p class="note">56,318 loans issued in 2018. Models were selected using earlier validation data.</p>
+            <div class="scroll"><table id="model-table"><caption class="sr-only">2018 model comparison</caption></table></div>
+          </article>
+          <article>
+            <h3>2018 calibration</h3>
+            <p class="note" id="calibration-note"></p>
+            <div id="calibration-chart"></div>
+          </article>
+        </div>
+        <div class="policy">
+          <div class="policy-header">
+            <div><h3>Exploratory 60/20/20 evaluation</h3><p class="note">269,620 test loans, including 58,758 defaults. Cutoffs were chosen on validation.</p></div>
+            <label for="policy-choice">Operating rule<select id="policy-choice"></select></label>
+          </div>
+          <div id="policy-result" class="grid" aria-live="polite">
+            <div id="policy-chart" class="bars"></div>
+            <div class="scroll"><table id="matrix"><caption class="sr-only">Confusion matrix for the selected rule</caption></table></div>
+          </div>
+          <p id="baseline-note" class="note"></p>
+        </div>
+      </section>
+      <section id="verification" aria-labelledby="verification-title">
+        <h2 id="verification-title">Development and verification</h2>
+        <p id="verification-note"></p>
+        <details>
+          <summary>Model development results</summary>
+          <div id="development"></div>
+        </details>
+        <p class="note">The study covers accepted loans with resolved outcomes. Unequal follow-up affects recent vintages, and the 60/20/20 test cohort was examined repeatedly. Its results are exploratory.</p>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap footer-inner"><span>STAT5106 · The Chinese University of Hong Kong</span><a href="assets/results.json" download>Download summary data</a></div></footer>
+  <noscript><p class="wrap">Enable JavaScript to display the bundled aggregate results.</p></noscript>
+</body>
+</html>
